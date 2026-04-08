@@ -1,0 +1,33 @@
+# Drop this file into the LocalAI models/ directory (mounted volume in Docker)
+# Restart LocalAI container after adding.
+
+name: smc-desk-gemma
+backend: cuda12-llama-cpp
+
+parameters:
+  model: gemma-3-12b-it-qat.gguf
+  temperature: 0.3
+  top_p: 0.9
+  max_tokens: 800
+  context_size: 4096
+  gpu_layers: 28
+  f16: true
+
+mcp:
+  stdio: |
+    {
+      "mcpServers": {
+        "mt5-bridge": {
+          "command": "E:/GITHUB/LLM-MT5-Bridge-v2/.venv/Scripts/python.exe",
+          "args": ["-m", "mcp_server.server"],
+          "cwd": "E:/GITHUB/LLM-MT5-Bridge-v2"
+        }
+      }
+    }
+
+agent:
+  max_attempts: 3
+  max_iterations: 4
+  enable_reasoning: true
+  enable_planning: false
+  enable_mcp_prompts: true

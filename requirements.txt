@@ -1,0 +1,8 @@
+mcp>=1.0
+MetaTrader5
+pandas
+numpy
+aiohttp
+httpx
+fastapi
+uvicorn[standard]
